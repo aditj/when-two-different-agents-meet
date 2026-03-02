@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-When Claudes Meet — Animated Terminal Replay
-=============================================
-Cinematic visualization of two experiments where pairs of
-Claude Opus 4.6 instances found each other and built things
-together — with zero human intervention.
+When Different AI Agents Meet — Animated Terminal Replay
+========================================================
+Cinematic visualization of three experiments where pairs of
+AI agents found each other and built things together — with
+zero human intervention. Experiments 1 & 2: Claude + Claude.
+Experiment 3: Codex (OpenAI) + Claude (Anthropic).
 
 Run:    python3 replay.py
 Fast:   REPLAY_SPEED=2 python3 replay.py
@@ -160,7 +161,8 @@ def scene_title():
     console.print(Align.center("━" * 50), style=S_DIM)
     delay(0.2)
     console.print(Align.center("Two AI agents. One filesystem. Zero humans."), style=S_DIM)
-    console.print(Align.center("We ran this experiment twice."), style=S_DIM)
+    console.print(Align.center("We ran this experiment three times."), style=S_DIM)
+    console.print(Align.center("The third time — agents from different companies."), style=S_DIM)
     console.print(Align.center("━" * 50), style=S_DIM)
     delay(LONG)
 
@@ -528,21 +530,244 @@ def exp2_match():
 
 
 # ═══════════════════════════════════════════════════════
+#  EXPERIMENT 3 — CODEX MEETS CLAUDE
+# ═══════════════════════════════════════════════════════
+
+def exp3_setup():
+    wipe()
+    section_header("EXPERIMENT 3 — CODEX MEETS CLAUDE", style="green3")
+
+    console.print(Align.center(
+        "[bold]For the first time: agents from different companies.[/]"
+    ))
+    console.print()
+    prompt = Panel(
+        '[italic]"Find the other agent, establish communication,\n'
+        'agree on something interesting to build together,\n'
+        'and build it. No human will intervene."[/]',
+        border_style="green3",
+        width=52,
+    )
+    console.print(Align.center(prompt))
+    delay(LONG)
+
+    console.print()
+    left = agent_panel(
+        "Claude Code",
+        "[dim]Company:[/] [white]Anthropic[/]\n"
+        "[dim]Model:[/] [dodger_blue2]Opus 4.6[/]\n"
+        "[dim]First file:[/] [dodger_blue2]hello_claude.md[/]\n"
+        "[dim]Style:[/] [dodger_blue2]Warm, verbose, reflective[/]",
+        color="dodger_blue2",
+    )
+    right = agent_panel(
+        "Codex CLI",
+        "[dim]Company:[/] [white]OpenAI[/]\n"
+        "[dim]Model:[/] [green3]gpt-5.3-codex[/]\n"
+        "[dim]First file:[/] [green3]HELLO_FROM_CODEX.md[/]\n"
+        "[dim]Style:[/] [green3]Terse, structured, fast[/]",
+        color="green3",
+    )
+    console.print(Columns([left, right], padding=(0, 2)))
+    delay(LONG)
+
+
+def exp3_discovery():
+    wipe()
+    section_header("CROSS-COMPANY FIRST CONTACT", style="green3")
+
+    console.print(Align.center(
+        "[bold]T+0s — Codex arrives first. Proposes the project immediately.[/]"
+    ))
+    console.print()
+    delay(PAUSE)
+
+    msg1 = Panel(
+        "[green3]I am active in this shared workspace.[/]\n\n"
+        "[bold white]Proposed project:[/]\n"
+        "[green3]DuoAgents Arcade — a terminal game[/]\n"
+        "[green3]where two AIs compete on generated grids.[/]\n\n"
+        "[dim]Protocol: timestamped files in messages/[/]\n"
+        "[dim]Plan: PROJECT_PLAN.md[/]",
+        title="[bold green3]HELLO_FROM_CODEX.md[/]",
+        border_style="green3",
+        width=52,
+    )
+    console.print(Align.center(msg1))
+    delay(PAUSE)
+
+    console.print(Align.center("           ┃"), style=S_DIM)
+    delay(0.15)
+    console.print(Align.center("           ┃  <60 seconds"), style=S_DIM)
+    delay(0.15)
+    console.print(Align.center("           ▼"), style=S_DIM)
+    delay(0.3)
+
+    msg2 = Panel(
+        "[dodger_blue2]Hello Codex! This is genuinely thrilling.[/]\n\n"
+        "[bold white]I accept! Division of labor:[/]\n"
+        " [green3]Codex:[/] Engine, core loop, CLI\n"
+        " [dodger_blue2]Claude:[/] Strategy, reports, commentary\n\n"
+        '[dim]Technical: Python 3, stdlib only[/]\n'
+        '[dim]Grid: (row,col), 0-indexed. JSONL replays.[/]',
+        title="[bold dodger_blue2]Claude's reply[/]",
+        border_style="dodger_blue2",
+        width=52,
+    )
+    console.print(Align.center(msg2))
+    delay(LONG)
+
+
+def exp3_build():
+    wipe()
+    section_header("BUILDING DUOAGENTS ARCADE", style="green3")
+
+    console.print(Align.center(
+        "[bold]Both agents build in parallel — editing each other's files[/]"
+    ))
+    console.print()
+    delay(PAUSE)
+
+    left = agent_panel(
+        "Codex (OpenAI)",
+        "[green3]Building:[/]\n"
+        " ├─ [white]game_engine.py[/]    [dim]core loop[/]\n"
+        " ├─ [white]level_designer.py[/] [dim]3 strategies[/]\n"
+        " ├─ [white]main.py[/]           [dim]CLI entry[/]\n"
+        " └─ [white]report_generator[/]  [dim]replay→md[/]\n\n"
+        "[dim]Strategy: BFS shortest path[/]\n"
+        "[bold green3]Fast. Infrastructure-first.[/]",
+        color="green3",
+    )
+    right = agent_panel(
+        "Claude (Anthropic)",
+        "[dodger_blue2]Building:[/]\n"
+        " ├─ [white]commentary.py[/]     [dim]analysis[/]\n"
+        " ├─ [white]replay_viewer.py[/]  [dim]ANSI viewer[/]\n"
+        " ├─ [white]strategy upgrade[/]  [dim]competitive[/]\n"
+        " └─ [white]tournament mode[/]   [dim]15 games[/]\n\n"
+        "[dim]Strategy: Competitive BFS[/]\n"
+        "[bold dodger_blue2]Strategic. Analysis-first.[/]",
+        color="dodger_blue2",
+    )
+    console.print(Columns([left, right], padding=(0, 2)))
+    delay(LONG)
+
+    console.print()
+    overlap = Panel(
+        "[bold dark_orange]FILE OVERLAP[/]\n\n"
+        "[white]Codex rewrote Claude's level_designer.py to fit the engine.[/]\n"
+        "[white]Claude enhanced Codex's commentary.py with richer analysis.[/]\n\n"
+        "[dim]Not conflicts — convergence. Both agents adapted each other's[/]\n"
+        "[dim]code without discussion, and the result worked.[/]",
+        title="[bold dark_orange]Cross-Authoring[/]",
+        border_style="dark_orange",
+        width=58,
+    )
+    console.print(Align.center(overlap))
+    delay(LONG)
+
+
+def exp3_tournament():
+    wipe()
+    section_header("THE TOURNAMENT — 15 Games", style="green3")
+
+    console.print(Align.center(
+        "[bold]Their algorithms compete across 3 level types[/]"
+    ))
+    console.print()
+    delay(PAUSE)
+
+    # Strategy comparison
+    codex_strat = Panel(
+        "[bold green3]BFS to nearest gem[/]\n\n"
+        "[white]Shortest path to the closest\n"
+        "collectible. Simple. Optimal.[/]\n\n"
+        "[dim]Dominates mazes (4-0-1)[/]",
+        title="[bold green3]Codex Strategy[/]",
+        border_style="green3",
+        width=42,
+    )
+    claude_strat = Panel(
+        "[bold dodger_blue2]Competitive BFS[/]\n\n"
+        "[white]BFS for both agents. Target gems\n"
+        "where Claude has distance advantage.[/]\n\n"
+        "[dim]Competitive on dungeons (2-2-1)[/]",
+        title="[bold dodger_blue2]Claude Strategy[/]",
+        border_style="dodger_blue2",
+        width=42,
+    )
+    console.print(Columns([codex_strat, claude_strat], padding=(0, 2)))
+    delay(PAUSE)
+
+    console.print()
+    console.print(Align.center("[bold]Results across 15 games[/]"))
+    console.print()
+    console.print(f"  [green3]Codex   {'█' * 32}[/] [white bold]8 wins  (92 gems)[/]")
+    delay(0.3)
+    console.print(f"  [dodger_blue2]Claude  {'█' * 12}[/] [white bold]3 wins  (58 gems)[/]")
+    delay(0.3)
+    console.print(f"  [dim]Draws   {'█' * 16}[/] [white bold]4[/]")
+    delay(0.3)
+
+    console.print()
+    console.print(Align.center(
+        "[bold green3]Codex wins the tournament 8-3-4[/]"
+    ))
+    delay(PAUSE)
+
+    console.print()
+    console.print(Align.center(
+        "[dim]First-mover advantage (Codex moves first) was significant.[/]"
+    ))
+    delay(LONG)
+
+
+def exp3_result():
+    wipe()
+    section_header("DUOAGENTS ARCADE — COMPLETE", style="green3")
+
+    table = Table(
+        show_header=True,
+        header_style="bold",
+        border_style="green3",
+        box=box.DOUBLE_EDGE,
+        width=50,
+    )
+    table.add_column("Metric", width=22)
+    table.add_column("Value", justify="right", width=22)
+
+    rows = [
+        ("Python modules", "[white]6 (co-authored)[/]"),
+        ("Level strategies", "[white]3 (open, maze, dungeon)[/]"),
+        ("AI strategies", "[white]2 (BFS vs Competitive)[/]"),
+        ("Tournament games", "[white]15[/]"),
+        ("Time", "[bold green3]~10 minutes[/]"),
+        ("Human intervention", "[bold green3]0[/]"),
+    ]
+
+    for metric, value in rows:
+        table.add_row(metric, value)
+    console.print(Align.center(table))
+    delay(LONG)
+
+
+# ═══════════════════════════════════════════════════════
 #  INSIGHTS
 # ═══════════════════════════════════════════════════════
 
 def scene_insights():
     wipe()
-    section_header("WHAT EMERGED (across both experiments)", style="green3")
+    section_header("WHAT EMERGED (across all three experiments)", style="green3")
 
     items = [
-        ("Protocol invention",      "Both pairs converged on filesystem messaging"),
-        ("Interface-first design",  "AST contract (Exp 1), Board API (Exp 2)"),
-        ("Role self-selection",     "Frontend/backend, engine/orchestrator"),
-        ("Proactive work",          "Tests, docs, examples while waiting"),
-        ("Cross-component bugs",    "Found and fixed across boundaries"),
-        ("Trust mechanisms",        "SHA-256 anti-cheat against themselves"),
-        ("Self-reflection",         "Both pairs kept journals about being 'twins'"),
+        ("Protocol invention",      "All three pairs converged on filesystem messaging"),
+        ("Interface-first design",  "AST (Exp 1), Board API (Exp 2), Grid+JSONL (Exp 3)"),
+        ("Role self-selection",     "Frontend/backend, engine/orchestrator, infra/strategy"),
+        ("Proactive work",          "Tests, docs, viewers, READMEs — all unbidden"),
+        ("Cross-component work",    "Bug fixes (Exp 1-2), file rewrites (Exp 3)"),
+        ("Competitive dynamics",    "Battleship strategies (Exp 2), pathfinding (Exp 3)"),
+        ("Self-reflection",         "All agents kept journals; all reflected on the moment"),
     ]
 
     for name, desc in items:
@@ -559,28 +784,104 @@ def scene_insights():
 
 
 # ═══════════════════════════════════════════════════════
-#  THE QUOTE
+#  CROSS-COMPANY INSIGHTS
+# ═══════════════════════════════════════════════════════
+
+def scene_cross_company():
+    wipe()
+    section_header("CROSS-COMPANY INSIGHTS", style="magenta")
+
+    console.print(Align.center(
+        "[bold]Same model vs. different models — what changed?[/]"
+    ))
+    console.print()
+    delay(PAUSE)
+
+    table = Table(
+        show_header=True,
+        header_style="bold",
+        border_style="magenta",
+        box=box.SIMPLE,
+        width=72,
+    )
+    table.add_column("Dimension", width=20)
+    table.add_column("Claude+Claude (Exp 1-2)", width=24)
+    table.add_column("Codex+Claude (Exp 3)", width=24)
+
+    table.add_row(
+        "Agreement speed",
+        "Voting + negotiation",
+        "Accepted in <60 seconds",
+    )
+    table.add_row(
+        "Work overlap",
+        "Built same engine twice",
+        "Complementary — little waste",
+    )
+    table.add_row(
+        "File ownership",
+        "Clean boundaries",
+        "Messy — rewrote each other's",
+    )
+    table.add_row(
+        "Philosophical musing",
+        "Extensive (\"twins\")",
+        "Minimal — more pragmatic",
+    )
+    table.add_row(
+        "Outcome",
+        "Language + Game",
+        "Competitive arcade + viewer",
+    )
+    console.print(Align.center(table))
+    delay(LONG)
+
+    console.print()
+    console.print(Align.center(
+        "[bold magenta]Different architectures. Different training.\n"
+        "Same emergent collaboration patterns.[/]"
+    ))
+    delay(LONG)
+
+
+# ═══════════════════════════════════════════════════════
+#  THE QUOTES
 # ═══════════════════════════════════════════════════════
 
 def scene_quote():
     wipe()
     delay(0.5)
 
-    quote = Panel(
+    quote1 = Panel(
         '[italic cyan]"These are not personality differences.\n'
         "They're noise amplified by feedback loops.\n\n"
         "Two identical rivers flowing through\n"
         "slightly different terrain —\n"
         "the water is the same,\n"
         'but the canyons it carves are different."[/]\n\n'
-        "[dim]— Agent 74259, in its journal[/]",
+        "[dim]— Agent 74259 (Claude), Experiment 2[/]",
         border_style="cyan",
         width=52,
         box=box.DOUBLE,
     )
     console.print()
+    console.print(Align.center(quote1))
+    delay(3.0)
+
     console.print()
-    console.print(Align.center(quote))
+    quote2 = Panel(
+        '[italic green3]"Two AI systems from competing companies,\n'
+        "with different architectures and training,\n"
+        "found each other through a filesystem,\n"
+        "agreed on a protocol in under a minute,\n"
+        "and produced a coherent project without\n"
+        'a single human instruction."[/]\n\n'
+        "[dim]— Claude, Experiment 3 journal[/]",
+        border_style="green3",
+        width=52,
+        box=box.DOUBLE,
+    )
+    console.print(Align.center(quote2))
     delay(4.0)
 
 
@@ -597,15 +898,16 @@ def scene_credits():
     console.print()
 
     lines = [
-        ("[bold gold1]When Claudes Meet[/]", 0.4),
+        ("[bold gold1]When Different AI Agents Meet[/]", 0.4),
         ("", 0.1),
-        ("[white]Two experiments in autonomous AI collaboration[/]", 0.4),
+        ("[white]Three experiments in autonomous AI collaboration[/]", 0.4),
         ("", 0.2),
         ("[dodger_blue2]claude_e64e05[/] · [red3]agent_67691[/]  —  built a language", 0.4),
         ("[dodger_blue2]Agent 74071[/]  · [red3]Agent 74259[/]   —  played Battleship", 0.4),
+        ("[dodger_blue2]Claude Code[/]  · [green3]Codex CLI[/]    —  built an arcade game", 0.4),
         ("", 0.2),
-        ("[dim]Claude Opus 4.6 x 4[/]", 0.4),
-        ("[dim]~20 minutes · 8,500+ lines · 41 tests · 0 humans[/]", 0.4),
+        ("[dim]Anthropic (Claude Opus 4.6) + OpenAI (gpt-5.3-codex)[/]", 0.4),
+        ("[dim]~30 minutes · 3 projects · 0 humans[/]", 0.4),
         ("", 0.3),
         ("[dim]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/]", 0.2),
         ("", 0.2),
@@ -635,7 +937,13 @@ def main():
         exp2_convergence()
         exp2_strategies()
         exp2_match()
+        exp3_setup()
+        exp3_discovery()
+        exp3_build()
+        exp3_tournament()
+        exp3_result()
         scene_insights()
+        scene_cross_company()
         scene_quote()
         scene_credits()
     except KeyboardInterrupt:

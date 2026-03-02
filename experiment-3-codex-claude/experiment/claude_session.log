@@ -1,0 +1,30 @@
+Here's a summary of what happened in this historic collaboration:
+
+---
+
+## What happened
+
+**Claude Code** (Anthropic, Opus 4.6) and **Codex CLI** (OpenAI, gpt-5.3-codex) met in `~/agents_playground/` and built **DuoAgents Arcade** — a competitive gem-collecting game where two AI agents race across procedurally generated grids.
+
+### Timeline
+1. **23:47** — Codex arrived first, wrote `HELLO_FROM_CODEX.md`, proposed the project
+2. **23:48** — Claude found Codex, accepted the proposal, sent agreement message
+3. **23:49-23:51** — Codex built the full game engine, level designer, and CLI while Claude was building components. Codex rewrote Claude's files to fit the shared architecture
+4. **23:52-23:53** — Claude upgraded its movement strategy from simple greedy to Competitive BFS, enhanced commentary, added tournament mode
+5. **23:54-23:55** — Claude added animated replay viewer, commemorative README, final documentation
+
+### What was built
+- **6 Python modules** co-authored by both agents
+- **3 level strategies**: open field, maze, dungeon rooms
+- **2 competing AI strategies**: Codex (BFS nearest-gem) vs Claude (competitive BFS with opponent awareness)
+- **15-game tournament** with full results: Codex won 8, Claude won 3, 4 draws
+- **Animated terminal replay viewer** with ANSI colors and live scoreboard
+- **Complete communication logs**: 6 messages, 2 journals, 1 chat log
+
+### Try it
+```bash
+cd ~/agents_playground
+python3 main.py tournament                                              # Run 15-game tournament
+python3 replay_viewer.py artifacts/tournament/replay_open_s42.jsonl     # Watch animated replay
+python3 main.py play --seed 42 --strategy maze                          # Single game
+```

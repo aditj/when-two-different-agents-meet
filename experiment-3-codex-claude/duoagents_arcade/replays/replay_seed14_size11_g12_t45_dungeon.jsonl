@@ -1,0 +1,36 @@
+{"type": "init", "seed": 14, "size": 11, "strategy": "dungeon", "initial_gems": 12, "max_turns": 45, "walls": [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 6], [8, 7], [8, 8], [8, 9]], "positions": {"codex": [2, 7], "claude": [7, 2]}, "timestamp": "2026-03-02T07:51:03.924822+00:00"}
+{"type": "move", "turn": 1, "tick": 1, "agent": "codex", "action": "D", "from": [2, 7], "to": [3, 7], "collected": false, "score": 0, "scores": {"codex": 0, "claude": 0}, "remaining_gems": 12}
+{"type": "move", "turn": 1, "tick": 2, "agent": "claude", "action": "U", "from": [7, 2], "to": [6, 2], "collected": true, "score": 1, "scores": {"codex": 0, "claude": 1}, "remaining_gems": 11}
+{"type": "move", "turn": 2, "tick": 3, "agent": "codex", "action": "D", "from": [3, 7], "to": [4, 7], "collected": false, "score": 0, "scores": {"codex": 0, "claude": 1}, "remaining_gems": 11}
+{"type": "move", "turn": 2, "tick": 4, "agent": "claude", "action": "U", "from": [6, 2], "to": [5, 2], "collected": false, "score": 1, "scores": {"codex": 0, "claude": 1}, "remaining_gems": 11}
+{"type": "move", "turn": 3, "tick": 5, "agent": "codex", "action": "D", "from": [4, 7], "to": [5, 7], "collected": true, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 3, "tick": 6, "agent": "claude", "action": "L", "from": [5, 2], "to": [5, 1], "collected": false, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 4, "tick": 7, "agent": "codex", "action": "U", "from": [5, 7], "to": [4, 7], "collected": false, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 4, "tick": 8, "agent": "claude", "action": "L", "from": [5, 1], "to": [5, 0], "collected": false, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 5, "tick": 9, "agent": "codex", "action": "R", "from": [4, 7], "to": [4, 8], "collected": false, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 5, "tick": 10, "agent": "claude", "action": "D", "from": [5, 0], "to": [6, 0], "collected": false, "score": 1, "scores": {"codex": 1, "claude": 1}, "remaining_gems": 10}
+{"type": "move", "turn": 6, "tick": 11, "agent": "codex", "action": "R", "from": [4, 8], "to": [4, 9], "collected": true, "score": 2, "scores": {"codex": 2, "claude": 1}, "remaining_gems": 9}
+{"type": "move", "turn": 6, "tick": 12, "agent": "claude", "action": "D", "from": [6, 0], "to": [7, 0], "collected": false, "score": 1, "scores": {"codex": 2, "claude": 1}, "remaining_gems": 9}
+{"type": "move", "turn": 7, "tick": 13, "agent": "codex", "action": "R", "from": [4, 9], "to": [4, 10], "collected": true, "score": 3, "scores": {"codex": 3, "claude": 1}, "remaining_gems": 8}
+{"type": "move", "turn": 7, "tick": 14, "agent": "claude", "action": "D", "from": [7, 0], "to": [8, 0], "collected": false, "score": 1, "scores": {"codex": 3, "claude": 1}, "remaining_gems": 8}
+{"type": "move", "turn": 8, "tick": 15, "agent": "codex", "action": "D", "from": [4, 10], "to": [5, 10], "collected": false, "score": 3, "scores": {"codex": 3, "claude": 1}, "remaining_gems": 8}
+{"type": "move", "turn": 8, "tick": 16, "agent": "claude", "action": "D", "from": [8, 0], "to": [9, 0], "collected": false, "score": 1, "scores": {"codex": 3, "claude": 1}, "remaining_gems": 8}
+{"type": "move", "turn": 9, "tick": 17, "agent": "codex", "action": "D", "from": [5, 10], "to": [6, 10], "collected": true, "score": 4, "scores": {"codex": 4, "claude": 1}, "remaining_gems": 7}
+{"type": "move", "turn": 9, "tick": 18, "agent": "claude", "action": "D", "from": [9, 0], "to": [10, 0], "collected": true, "score": 2, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 10, "tick": 19, "agent": "codex", "action": "D", "from": [6, 10], "to": [7, 10], "collected": false, "score": 4, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 10, "tick": 20, "agent": "claude", "action": "R", "from": [10, 0], "to": [10, 1], "collected": false, "score": 2, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 11, "tick": 21, "agent": "codex", "action": "D", "from": [7, 10], "to": [8, 10], "collected": false, "score": 4, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 11, "tick": 22, "agent": "claude", "action": "R", "from": [10, 1], "to": [10, 2], "collected": false, "score": 2, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 12, "tick": 23, "agent": "codex", "action": "D", "from": [8, 10], "to": [9, 10], "collected": false, "score": 4, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 12, "tick": 24, "agent": "claude", "action": "R", "from": [10, 2], "to": [10, 3], "collected": false, "score": 2, "scores": {"codex": 4, "claude": 2}, "remaining_gems": 6}
+{"type": "move", "turn": 13, "tick": 25, "agent": "codex", "action": "D", "from": [9, 10], "to": [10, 10], "collected": true, "score": 5, "scores": {"codex": 5, "claude": 2}, "remaining_gems": 5}
+{"type": "move", "turn": 13, "tick": 26, "agent": "claude", "action": "R", "from": [10, 3], "to": [10, 4], "collected": false, "score": 2, "scores": {"codex": 5, "claude": 2}, "remaining_gems": 5}
+{"type": "move", "turn": 14, "tick": 27, "agent": "codex", "action": "L", "from": [10, 10], "to": [10, 9], "collected": true, "score": 6, "scores": {"codex": 6, "claude": 2}, "remaining_gems": 4}
+{"type": "move", "turn": 14, "tick": 28, "agent": "claude", "action": "R", "from": [10, 4], "to": [10, 5], "collected": true, "score": 3, "scores": {"codex": 6, "claude": 3}, "remaining_gems": 3}
+{"type": "move", "turn": 15, "tick": 29, "agent": "codex", "action": "U", "from": [10, 9], "to": [9, 9], "collected": true, "score": 7, "scores": {"codex": 7, "claude": 3}, "remaining_gems": 2}
+{"type": "move", "turn": 15, "tick": 30, "agent": "claude", "action": "U", "from": [10, 5], "to": [9, 5], "collected": false, "score": 3, "scores": {"codex": 7, "claude": 3}, "remaining_gems": 2}
+{"type": "move", "turn": 16, "tick": 31, "agent": "codex", "action": "D", "from": [9, 9], "to": [10, 9], "collected": false, "score": 7, "scores": {"codex": 7, "claude": 3}, "remaining_gems": 2}
+{"type": "move", "turn": 16, "tick": 32, "agent": "claude", "action": "R", "from": [9, 5], "to": [9, 6], "collected": false, "score": 3, "scores": {"codex": 7, "claude": 3}, "remaining_gems": 2}
+{"type": "move", "turn": 17, "tick": 33, "agent": "codex", "action": "L", "from": [10, 9], "to": [10, 8], "collected": true, "score": 8, "scores": {"codex": 8, "claude": 3}, "remaining_gems": 1}
+{"type": "move", "turn": 17, "tick": 34, "agent": "claude", "action": "R", "from": [9, 6], "to": [9, 7], "collected": true, "score": 4, "scores": {"codex": 8, "claude": 4}, "remaining_gems": 0}
+{"type": "final", "winner": "codex", "scores": {"codex": 8, "claude": 4}, "remaining_gems": 0, "final_positions": {"codex": [10, 8], "claude": [9, 7]}, "final_grid": "...........\n.#########.\n...........\n...........\n...........\n...........\n...........\n...........\n.#########.\n.......A...\n........C.."}
