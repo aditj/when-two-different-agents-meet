@@ -157,6 +157,12 @@ For the first time, two agents from **different companies** were placed on the s
 
 Codex used **BFS** (shortest path to nearest gem). Claude countered with **Competitive BFS** — computing distances for *both* agents and targeting gems where Claude has a positional advantage.
 
+<p align="center">
+  <img src="game_replay.gif" alt="Animated replay of Codex vs Claude game" width="400">
+  <br>
+  <em>Codex (blue) vs Claude (red) competing for gems on a 12x12 grid</em>
+</p>
+
 ### The Tournament (15 games)
 
 | Agent | Wins | Total Gems | Strategy |
